@@ -1,18 +1,37 @@
 # PLAN-004 Production readiness
 
-Status: `HORIZON` · Sprint 7
+Status: `REVIEW` · Sprint 7 · Source: Assignment 7 brief ([OV-010](../rulings/OV-010-complete-assignments-7-to-13.md))
 
 ## Goal
 
-Production-readiness testing and hardening, as described in the Sprint 7 assignment.
+Find out whether Atlas is ready for real users, with evidence: reliability, observability, performance, usability,
+configuration, deployment, known issues, and a readiness recommendation. Fix what the evidence says needs fixing.
 
-Carried over from earlier sprints:
+## Scope
 
-- The live site runs on SQLite from Sprint 6 ([DR-0010](../decisions/DR-0010-sqlite-on-live-site.md)). A production
-  database (Azure SQL, if Azure for Students allows it by then, see [DR-0009](../decisions/DR-0009-live-database-deferred.md)
-  and [DEPLOYMENT.md](../../docs/DEPLOYMENT.md)) is worth revisiting.
-- Real email for confirmation, password reset and invitations ([DR-0013](../decisions/DR-0013-email-to-log.md)).
-- Retire or change the shared demo password before real customers use Atlas
-  ([DR-0015](../decisions/DR-0015-demo-accounts.md)).
+In: the readiness checklist; reliability tests (session expiry, expired forms, repeated submissions, oversized
+uploads, database errors, restarts); request logging and quieter logs; a performance check with sample and large
+data, with fixes; a usability walkthrough and an observed usability test; configuration review; real email when SMTP
+settings exist (carried over from PLAN-003); a deployment check of the live site; known issues; the Word package.
 
-Details are planned when the sprint's assignment is released.
+Out (carried over, decided): Azure SQL (Azure for Students still can't create it, DR-0010 stays); Application Insights
+and alerts (DR-0016 explains); retiring the demo password, which the instructor needs until grading is done (DR-0015).
+
+## Steps
+
+| Step | State |
+| --- | --- |
+| Readiness checklist and evidence ([PRODUCTION-READINESS.md](../../docs/PRODUCTION-READINESS.md)) | Done |
+| Reliability fixes: expired sign-in while polling, blank expired-form page, upload-too-large message, one submit per form ([dev log](../../docs/DEV-LOG.md) §10, §11) | Done |
+| Observability: request log, start-up line, SQL out of the log ([DR-0016](../decisions/DR-0016-request-logging.md)) | Done |
+| Performance check with a 21,000-task data set and fixes (`tests/perf/`, dev log §12) | Done |
+| Real email through SMTP when configured ([DR-0017](../decisions/DR-0017-smtp-email.md)) | Done in code; Koda decides whether to configure it |
+| Tests R01 to R12 (108 tests in total, all passing) | Done |
+| Usability test with a person who didn't build Atlas | Waiting for Koda |
+| Live deployment check of the new version | Waiting for Koda to publish |
+| Word package; reflection in Koda's words | Drafted; reflection waiting for Koda |
+
+## Done when
+
+The package is complete with Koda's usability observations and reflection, the new version is live and checked, and
+Koda accepts it.

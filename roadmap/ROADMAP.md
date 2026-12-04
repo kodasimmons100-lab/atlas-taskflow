@@ -3,7 +3,7 @@
 The single source of truth for **what is planned and what state it is in**. Everything else (design, decisions, owner
 rulings, evidence) lives in its own file; this roadmap points to those files and does not repeat them.
 
-Owner: Koda Simmons · Last updated: 2026-11-09
+Owner: Koda Simmons · Last updated: 2026-12-04
 
 ## §0 How to use this file
 
@@ -33,18 +33,20 @@ Owner: Koda Simmons · Last updated: 2026-11-09
 | 3 | Product Design Package: personas, journeys, user stories, five-status workflow, Azure architecture | Course submission (Assignment 3) |
 | 4 | Working app built, tested and deployed to Azure App Service; submitted | [PLAN-001](plans/PLAN-001-working-cloud-app.md), git history from `00e7324` |
 | 5 | Data stored in SQL Server with EF Core, proven on LocalDB; submitted | [PLAN-002](plans/PLAN-002-persistent-data.md) |
+| 6 | Sign-in, team roles and data isolation; live site on SQLite; submission delivered 2026-11-09 | [PLAN-003](plans/PLAN-003-security-and-sign-in.md) |
 
 ## §2 Where we are
 
-Sprint 6. Atlas has sign-in with ASP.NET Core Identity, server-side team role rules and team data isolation, with
-security tests passing. The live site will run on SQLite so sign-in works there
-([DR-0010](decisions/DR-0010-sqlite-on-live-site.md)). Waiting on Koda's PC check, the Azure demo password setting and
-the submission ([PLAN-003](plans/PLAN-003-security-and-sign-in.md)).
+Sprints 7 and 8, worked together ([OV-010](rulings/OV-010-complete-assignments-7-to-13.md)). The production-readiness
+work is finished and waiting for Koda's review ([PLAN-004](plans/PLAN-004-production-readiness.md)). Version 1.0.0 is
+built and tested, with a GO WITH KNOWN ISSUES recommendation; it waits for Koda to publish it to Azure and make the
+release decision ([PLAN-005](plans/PLAN-005-version-1-release.md)). The course wrap-up deliverables are drafted and
+wait for Koda's own reflections ([PLAN-006](plans/PLAN-006-course-wrap-up.md)).
 
 ## §3 Where we're going
 
-Later sprints, as listed in the course briefs: production readiness (Sprint 7) and the Version 1.0 release
-(Sprint 8). Each is a `HORIZON` plan in §4 until its assignment is released.
+After Version 1.0 the course ends. Version 2.0 ideas are listed in the [release notes](../docs/RELEASE-NOTES.md); none
+is planned until Koda asks for it.
 
 ## §4 Plan register
 
@@ -52,9 +54,10 @@ Later sprints, as listed in the course briefs: production readiness (Sprint 7) a
 | --- | --- | --- | --- |
 | [PLAN-001](plans/PLAN-001-working-cloud-app.md) | Working cloud application | 4 | `DONE` |
 | [PLAN-002](plans/PLAN-002-persistent-data.md) | Persistent data with EF Core and SQL Server | 5 | `DONE` |
-| [PLAN-003](plans/PLAN-003-security-and-sign-in.md) | Sign-in, invitations and authorization | 6 | `ACTIVE` |
-| [PLAN-004](plans/PLAN-004-production-readiness.md) | Production readiness | 7 | `HORIZON` |
-| [PLAN-005](plans/PLAN-005-version-1-release.md) | Version 1.0 release | 8 | `HORIZON` |
+| [PLAN-003](plans/PLAN-003-security-and-sign-in.md) | Sign-in, invitations and authorization | 6 | `REVIEW` |
+| [PLAN-004](plans/PLAN-004-production-readiness.md) | Production readiness | 7 | `REVIEW` |
+| [PLAN-005](plans/PLAN-005-version-1-release.md) | Version 1.0 release | 8 | `ACTIVE` |
+| [PLAN-006](plans/PLAN-006-course-wrap-up.md) | Course wrap-up: portfolio, testing record, docs, demo, retrospective | 4–8 | `ACTIVE` |
 
 ## §5 Decisions and rulings
 

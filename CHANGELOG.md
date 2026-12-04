@@ -2,6 +2,37 @@
 
 Notable changes to Atlas TaskFlow and its roadmap, newest first.
 
+## 2026-12-04
+
+### Added (Sprint 7: production readiness)
+- One log line per request (method, path, status, time, user), a start-up line with the version and settings, and UTC
+  time stamps with the request ids (DR-0016).
+- Real email through any SMTP server when `Email:Smtp:Host` is set; otherwise emails still go to the log (DR-0017).
+- One submission per form: buttons are disabled after the first click.
+- Plain-language 400 ("That form had expired") and 413 ("Those files are too large") pages.
+- Performance check tools in `tests/perf/` and the readiness review [PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md).
+- 12 new tests (R01 to R12), 108 in total.
+
+### Added (Sprint 8: Version 1.0)
+- Version 1.0.0, shown in the footer and the log.
+- Documentation set: user guide, developer guide, architecture with diagram, troubleshooting, known issues, release
+  notes, the docs index with maintenance rules; DEPLOYMENT.md covers Visual Studio publishing, SMTP, logs, the smoke test
+  and backups; TESTING.md has the Version 1.0 test plan, cases, defects and summary.
+- 21 walkthrough screenshots in `docs/screenshots/v1`.
+
+### Changed
+- The dashboard's "My tasks" panel shows the 10 tasks due soonest with a link to the rest, and is filtered in the
+  database; pages load only the current team's people (dev log §12).
+- SQL commands are no longer written to the normal log (dev log §13).
+- Accessibility: the calendar is a labelled group with spoken dates, and grey text and outline buttons meet WCAG AA
+  contrast (dev log §15).
+- PLAN-003 and PLAN-004 are `REVIEW`, PLAN-005 is `ACTIVE`, new PLAN-006 for Assignments 9 to 13 (OV-010).
+
+### Fixed
+- The sign-in page appeared inside the dashboard panel after the sign-in expired (dev log §10).
+- A form sent after it had expired showed a blank page (dev log §11).
+- Every attached file was listed as "0 B" (dev log §14).
+
 ## 2026-11-09
 
 ### Added (Sprint 6)

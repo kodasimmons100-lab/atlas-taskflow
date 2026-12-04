@@ -1,6 +1,6 @@
 # PLAN-003 Sign-in, invitations and authorization
 
-Status: `ACTIVE` · Sprint 6 · Source: Assignment 6 brief ([OV-007](../rulings/OV-007-complete-assignment-6.md))
+Status: `REVIEW` · Sprint 6 · Source: Assignment 6 brief ([OV-007](../rulings/OV-007-complete-assignment-6.md))
 
 ## Goal
 
@@ -32,9 +32,9 @@ deletion, penetration testing (the brief says it isn't expected), Azure SQL (PLA
 | Sample accounts with a configured demo password ([DR-0015](../decisions/DR-0015-demo-accounts.md)) | Done |
 | SQLite for the live site ([DR-0010](../decisions/DR-0010-sqlite-on-live-site.md)) | Done |
 | Security tests and matrix ([SECURITY.md](../../docs/SECURITY.md)) | Done: 96 tests passing (42 new) |
-| Koda's PC check in Visual Studio with LocalDB, and screenshots | Waiting for Koda |
-| Azure setting for the demo password, merge to `main`, live check | Waiting for Koda |
-| Submission document; reflection in Koda's words | Not started |
+| Koda's PC check in Visual Studio with LocalDB, and screenshots | Done: scripted run plus Koda's live screenshots |
+| Azure setting for the demo password, live check | Done: Koda published from Visual Studio (2026-11-09) |
+| Submission document; reflection in Koda's words | Done; waiting for Koda to confirm it was submitted |
 
 ## Decisions
 
