@@ -20,7 +20,7 @@
 
 <div class="stat-row">
     <a class="stat" asp-controller="Tasks" asp-action="Index" asp-route-filter="mine">
-        <span class="stat-value">@Model.MyTasks.Count</span><span class="stat-label">My open tasks</span>
+        <span class="stat-value">@Model.MyTasks.Total</span><span class="stat-label">My open tasks</span>
     </a>
     @if (Current.CanManage)
     {
@@ -73,15 +73,17 @@
                     <a class="btn btn-outline-secondary" asp-route-month="@Model.Calendar.NextMonthKey" aria-label="Next month">&rsaquo;</a>
                 </div>
             </div>
-            <div class="calendar" role="grid" aria-label="Task due dates">
+            @* v1.0: a plain group with a spoken date on each day. The old grid roles needed row elements that the layout
+               doesn't have, so screen readers couldn't move through it (axe-core scan, Sprint 8). *@
+            <div class="calendar" role="group" aria-label="Task due dates">
                 @foreach (var dow in new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
                 {
-                    <div class="calendar-dow" role="columnheader">@dow</div>
+                    <div class="calendar-dow" aria-hidden="true">@dow</div>
                 }
                 @foreach (var day in Model.Calendar.Days)
                 {
-                    <div class="calendar-day @(day.InMonth ? "" : "out") @(day.IsToday ? "today" : "")" role="gridcell">
-                        <div class="calendar-date">@day.Date.Day</div>
+                    <div class="calendar-day @(day.InMonth ? "" : "out") @(day.IsToday ? "today" : "")">
+                        <div class="calendar-date"><span aria-hidden="true">@day.Date.Day</span><span class="visually-hidden">@day.Date.ToString("dddd, MMMM d")@(day.IsToday ? " (today)" : "")</span></div>
                         @foreach (var card in day.Tasks.Take(2))
                         {
                             <a class="calendar-task status-@card.Task.Status.ToString().ToLowerInvariant()"

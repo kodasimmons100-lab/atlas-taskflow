@@ -1,4 +1,5 @@
 using AtlasTaskFlow.Data;
+using AtlasTaskFlow.Diagnostics;
 using AtlasTaskFlow.Models;
 using AtlasTaskFlow.Security;
 using AtlasTaskFlow.Services;
@@ -8,6 +9,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// ---------- Sprint 7: observability ----------
+// One line per log entry, with the time and the request's scope (its RequestId, the same id the error page shows a
+// user), so a problem a user reports can be found in the log. On Azure the console is the App Service log stream.
+builder.Logging.AddSimpleConsole(options =>
+{
+    options.SingleLine = true;
+    options.IncludeScopes = true;
+    options.TimestampFormat = "yyyy-MM-dd HH:mm:ss ";
+    options.UseUtcTimestamp = true;
+});
 
 builder.Services.AddControllersWithViews(options =>
 {
@@ -73,11 +85,25 @@ builder.Services.AddAuthorization(options =>
     TeamPermissions.AddPolicies(options);
 });
 builder.Services.AddScoped<IAuthorizationHandler, TeamRoleHandler>();
-builder.Services.AddSingleton<IEmailSender, LogEmailSender>();
+// Account emails: sent through an SMTP server when one is configured (Email:Smtp:Host), otherwise written to the log
+// (DR-0013, DR-0017).
+builder.Services.AddSingleton<LogEmailSender>();
+builder.Services.AddSingleton<IEmailSender>(sp => SmtpEmailSender.IsConfigured(sp.GetRequiredService<IConfiguration>())
+    ? ActivatorUtilities.CreateInstance<SmtpEmailSender>(sp)
+    : sp.GetRequiredService<LogEmailSender>());
 // /health also checks that the database answers.
 builder.Services.AddHealthChecks().AddDbContextCheck<AtlasDbContext>("database");
 
 var app = builder.Build();
+
+// Say what is starting and how it is configured (never the secrets themselves), so the log shows which version is
+// live and whether the settings it needs are present.
+app.Logger.LogInformation(
+    "Atlas TaskFlow {Version} starting. Environment: {Environment}. Database: {Database}. Email: {Email}. Sample accounts: {Demo}.",
+    AppInfo.Version, app.Environment.EnvironmentName,
+    DatabaseSetup.IsSqlite(app.Configuration) ? "SQLite" : "SQL Server",
+    SmtpEmailSender.IsConfigured(app.Configuration) ? "SMTP" : "log only",
+    string.IsNullOrWhiteSpace(app.Configuration["DemoAccounts:Password"]) ? "off" : "on");
 
 // Bring the database schema up to date, add the sample data the first time, and make sure the sample people have
 // sign-in accounts. If the database can't be reached, log it and keep starting: pages then show the friendly
@@ -122,6 +148,9 @@ app.Use(async (context, next) =>
 });
 
 app.UseStaticFiles();
+
+// One log line per request (method, path, status, time taken, who), and a warning for slow or failed requests.
+app.UseMiddleware<RequestLogMiddleware>();
 
 app.UseRouting();
 

@@ -30,10 +30,21 @@ public abstract class AtlasController : Controller
     protected void FlashSuccess(string message) => TempData["Success"] = message;
     protected void FlashError(string message) => TempData["Error"] = message;
 
+    private Dictionary<int, User>? _teamUsers;
+    private Dictionary<int, Project>? _teamProjects;
+
+    /// <summary>The current team's people by id, loaded once per request.</summary>
+    protected IReadOnlyDictionary<int, User> TeamUsers =>
+        _teamUsers ??= Store.GetTeamUsers(Current.Team.TeamId).ToDictionary(u => u.UserId);
+
+    /// <summary>The current team's projects by id, loaded once per request.</summary>
+    protected IReadOnlyDictionary<int, Project> TeamProjects =>
+        _teamProjects ??= Store.GetProjects(Current.Team.TeamId).ToDictionary(p => p.ProjectId);
+
     protected IReadOnlyList<TaskCard> ToCards(IEnumerable<TaskItem> tasks)
     {
-        var users = Store.GetUsers().ToDictionary(u => u.UserId);
-        var projects = Store.GetProjects(Current.Team.TeamId).ToDictionary(p => p.ProjectId);
+        var users = TeamUsers;
+        var projects = TeamProjects;
         return tasks.Select(t => new TaskCard(
                 t,
                 projects.TryGetValue(t.ProjectId, out var p) ? p.ProjectName : "",

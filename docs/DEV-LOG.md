@@ -148,3 +148,77 @@ layout assumed there was always a current user and team.
 **Fix:** the status page moved to `ErrorController`, which is open to everyone, and the layout shows the team menus only
 to signed-in team members, and Sign in / Create account to everyone else.
 
+
+## Sprints 7 and 8
+
+## 10. The dashboard showed a sign-in form inside the "My tasks" panel
+
+**Found by:** the Sprint 7 reliability check "what happens when the sign-in expires while a page is open?", run with a
+browser script that clears the cookies of an open dashboard.
+
+**What happened:** the dashboard asks the server for the "My tasks" panel every 15 seconds. Once the sign-in had
+expired, the server answered by redirecting to the sign-in page, the browser followed the redirect quietly, and the
+script pasted the whole sign-in page into the panel. The person saw a small sign-in form in the middle of their
+dashboard, and polling went on doing it every 15 seconds.
+
+**Fix:** `site.js` notices that a poll was redirected to `/Account/SignIn`, stops polling and reloads the page, so the
+person gets the real sign-in page and comes back to the dashboard after signing in. Before/after screenshots are in
+[PRODUCTION-READINESS.md](PRODUCTION-READINESS.md).
+
+## 11. An expired form showed a blank page
+
+**Found by:** test R04, written to check the message for a form sent after its anti-forgery token was no longer valid
+(for example a page left open while signing in again in another tab).
+
+**What happened:** the server rejected the form with 400, as it should, but the page was empty. Error pages are made
+by re-running the request against `ErrorController` with its original method, so the failed POST arrived there as a
+POST, failed the same anti-forgery check again, and the second failure had no page.
+
+**Fix:** `ErrorController` skips the anti-forgery check (`[IgnoreAntiforgeryToken]`); it changes nothing, so there is
+nothing to protect. The 400 page now says the form had expired and what to do.
+
+## 12. The polled "My tasks" panel grew with the team's whole task list
+
+**Found by:** the Sprint 7 performance check with a large made-up data set (`tests/perf/`): 2,000 people, 102 teams and
+21,000 tasks, 1,000 of them in Brightside Marketing.
+
+**What happened:** the panel loaded every task in the team and filtered them in memory, then listed all of Sarah's
+open tasks. Every 15 seconds each open dashboard downloaded 172 KB, and the panel was about 39,000 pixels tall. Pages
+also loaded every person in the database (all 2,000) to show the names of a few.
+
+**Fix:** the database returns only the person's own unfinished tasks, the panel shows the 10 due soonest with a "See
+all my tasks" link, and pages load only the current team's people. The panel went from 172 KB to 6.6 KB and from 41
+to 30 ms; the dashboard from 326 KB to 161 KB and from 146 to 100 ms (medians, same data).
+
+## 13. Every SQL command was written to the production log
+
+**Found by:** reading the log of a local Production-mode run during the Sprint 7 observability review.
+
+**What happened:** Entity Framework logs every SQL command at the Information level, and the app logged Information
+everywhere. Starting the app wrote 110 SQL commands; one performance run wrote 13,305 log lines. Anything useful was
+buried, and on Azure the log stream is the main place to look.
+
+**Fix:** `Microsoft.EntityFrameworkCore.Database.Command` logs at Warning. Each request now writes one line instead
+(method, path, status, time, user id) and the start-up line says which version and settings are running. The same run
+now writes 275 lines.
+
+## 14. Every attached file was listed as "0 B"
+
+**Found by:** the Version 1.0 walkthrough screenshots (Marcus's submitted file showed "note.txt · 0 B").
+
+**What happened:** to keep task pages fast, the file list doesn't load the files themselves (Sprint 5). The size was
+still worked out from the file contents, which were therefore always empty.
+
+**Fix:** the database works out each file's size when the list is loaded (`SizeBytes`). Test R12 uploads a 3,000-byte
+file and checks that it's shown as 2 KB.
+
+## 15. Accessibility problems found by an automated scan
+
+**Found by:** running axe-core (WCAG 2 A and AA rules) on 11 pages in Sprint 8.
+
+**What happened:** 6 problems on 4 pages: the dashboard calendar declared a grid without rows, so screen readers
+couldn't move through it (critical), and grey text on light backgrounds was below the 4.5:1 contrast ratio (the
+calendar's other-month days, the Not Assigned badge, empty board columns and two outline buttons).
+
+**Fix:** the calendar is a labelled group whose days each have a spoken date, and the grey colours are darker. The scan
+now finds no problems on any of the 11 pages.

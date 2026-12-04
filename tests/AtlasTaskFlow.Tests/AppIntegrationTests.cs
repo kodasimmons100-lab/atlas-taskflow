@@ -38,6 +38,7 @@ public partial class AppIntegrationTests : IDisposable, IAsyncLifetime
     public void Dispose()
     {
         _scopes.ForEach(s => s.Dispose());
+        _extraFactories.ForEach(f => f.Dispose());
         _factory.Dispose();
         _database.Dispose();
     }

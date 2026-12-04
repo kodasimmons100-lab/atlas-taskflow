@@ -17,3 +17,5 @@
 | [DR-0013](DR-0013-email-to-log.md) | Write account emails to a log until Atlas has an email service | accepted |
 | [DR-0014](DR-0014-in-app-invitations.md) | Invite by email address, accepted inside Atlas | accepted |
 | [DR-0015](DR-0015-demo-accounts.md) | Sample accounts share a demo password kept out of the live code | accepted |
+| [DR-0016](DR-0016-request-logging.md) | Log one line per request and keep SQL out of the normal log | accepted |
+| [DR-0017](DR-0017-smtp-email.md) | Send account emails through any SMTP server, when one is configured | accepted |

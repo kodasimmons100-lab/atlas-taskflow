@@ -1,18 +1,21 @@
 @model int
+@* The texts below are fixed strings written here, never user input, so they are shown as written. *@
 @{
-    ViewData["Title"] = Model == 404 ? "Not found" : "Something went wrong";
+    var (title, heading, message) = Model switch
+    {
+        404 => ("Not found", "We couldn't find that page",
+            "It may have been deleted, or it belongs to a different team than the one you're viewing."),
+        400 => ("Please try again", "That form had expired",
+            "This can happen after signing in again in another tab, or leaving a page open for a long time. Go back, reload the page, and send it again."),
+        413 => ("Upload too large", "Those files are too large",
+            "Each file can be up to 5 MB, and up to 5 files can be sent at once. Nothing was uploaded. Go back and choose smaller files."),
+        _ => ("Something went wrong", "Something went wrong", "Please try again.")
+    };
+    ViewData["Title"] = title;
 }
 <div class="empty-state my-5">
     <div class="display-5 fw-bold text-body-secondary">@Model</div>
-    @if (Model == 404)
-    {
-        <h1 class="h4 mt-2">We couldn't find that page</h1>
-        <p>It may have been deleted, or it belongs to a different team than the one you're viewing.</p>
-    }
-    else
-    {
-        <h1 class="h4 mt-2">Something went wrong</h1>
-        <p>Please try again.</p>
-    }
+    <h1 class="h4 mt-2">@Html.Raw(heading)</h1>
+    <p>@Html.Raw(message)</p>
     <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to dashboard</a>
 </div>
