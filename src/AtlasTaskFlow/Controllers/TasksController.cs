@@ -33,7 +33,7 @@ public class TasksController : AtlasController
         var task = FindTask(id);
         if (task is null) return NotFound();
 
-        var users = Store.GetUsers().ToDictionary(u => u.UserId);
+        var users = TeamUsers;
         var attachments = Store.GetAttachments(id).Select(a => new AttachmentView(a, users.GetValueOrDefault(a.UploadedByUserId))).ToList();
 
         return View(new TaskDetailsViewModel
@@ -228,8 +228,7 @@ public class TasksController : AtlasController
     private TaskFormViewModel FillOptions(TaskFormViewModel model)
     {
         model.ProjectOptions = Store.GetProjects(Current.Team.TeamId);
-        var memberIds = Store.GetTeamMembers(Current.Team.TeamId).Select(m => m.UserId).ToHashSet();
-        model.MemberOptions = Store.GetUsers().Where(u => memberIds.Contains(u.UserId)).OrderBy(u => u.FullName).ToList();
+        model.MemberOptions = TeamUsers.Values.OrderBy(u => u.FullName).ToList();
         return model;
     }
 

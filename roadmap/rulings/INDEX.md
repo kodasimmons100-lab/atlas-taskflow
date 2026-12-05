@@ -13,3 +13,4 @@ Koda's instructions, quoted exactly. A ruling is never edited; a later ruling ca
 | [OV-007](OV-007-complete-assignment-6.md) | Complete Assignment 6, following the brief; ask Koda questions | 2026-11-09 |
 | [OV-008](OV-008-sqlite-on-live-site.md) | Use SQLite on the live site so sign-in works there | 2026-11-09 |
 | [OV-009](OV-009-assignment-6-answers.md) | Use the suggested answers for Assignment 6; Assignment 5 is done | 2026-11-09 |
+| [OV-010](OV-010-complete-assignments-7-to-13.md) | Complete Assignments 7 to 13; do everything possible first, keep Koda's input for later | 2026-12-04 |

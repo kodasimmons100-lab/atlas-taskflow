@@ -25,7 +25,7 @@ public class HomeController : AtlasController
 
         var model = new DashboardViewModel
         {
-            MyTasks = ToCards(mine.Where(t => t.Status != TaskItemStatus.Completed)),
+            MyTasks = MyTasksPanelModel(mine.Where(t => t.Status != TaskItemStatus.Completed).ToList()),
             ReviewQueue = Current.CanManage
                 ? ToCards(teamTasks.Where(t => t.Status == TaskItemStatus.NeedsReview))
                 : Array.Empty<TaskCard>(),
@@ -44,12 +44,15 @@ public class HomeController : AtlasController
     }
 
     /// <summary>The "My Tasks" panel on its own, polled by the dashboard so it updates without a refresh (FR-4.3).</summary>
-    public IActionResult MyTasksPanel()
-    {
-        var mine = Store.GetTasksForTeam(Current.Team.TeamId)
-            .Where(t => t.AssigneeIds.Contains(Current.User.UserId) && t.Status != TaskItemStatus.Completed);
-        return PartialView("_MyTasks", ToCards(mine));
-    }
+    public IActionResult MyTasksPanel() =>
+        PartialView("_MyTasks", MyTasksPanelModel(Store.GetOpenTasksForUser(Current.Team.TeamId, Current.User.UserId)));
+
+    /// <summary>
+    /// The panel shows the first <see cref="MyTasksPanel.Shown"/> tasks (soonest due first) and links to the full
+    /// list. Sprint 7: with hundreds of tasks the panel had become a long page of its own, re-sent every 15 seconds.
+    /// </summary>
+    private MyTasksPanel MyTasksPanelModel(IReadOnlyList<TaskItem> open) =>
+        new(ToCards(open.Take(Models.MyTasksPanel.Shown)), open.Count);
 
     private static CalendarMonth BuildCalendar(DateTime month, DateTime today, IReadOnlyList<TaskCard> cards)
     {

@@ -72,7 +72,8 @@ src/AtlasTaskFlow/
   Models/        Domain classes from the Sprint 3 data design, plus view models for the pages
   Data/          AtlasDbContext (EF Core mapping, including the sign-in tables), the SQLite variant, Migrations/,
                  DatabaseSetup (which engine), and database error handling
-  Security/      Team role policies, the sign-in claims, sample accounts, and the email log
+  Security/      Team role policies, the sign-in claims, sample accounts, and the email senders (log or SMTP)
+  Diagnostics/   One log line per request, and the version number
   Services/      AtlasStore (reads and writes through EF Core), TaskWorkflowService (business rules),
                  CurrentUserContext (who is using the app), SeedData (sample teams and tasks)
   Controllers/   Account (sign up, sign in/out, confirm email, reset password), Workspace (create/join/switch teams),
@@ -86,6 +87,8 @@ tests/AtlasTaskFlow.Tests/
   DataTests.cs                  CRUD, validation, database errors and the restart test
   SecurityTests.cs              Sign-in, roles, data isolation and invitations, from the allowed and refused side
   SqliteTests.cs                Starts the app the way the live site does, on SQLite
+  ReadinessTests.cs             Sprint 7 and 8: logging, error messages, the dashboard panel, real email, file sizes
+tests/perf/                     Performance check: a large made-up data set and a page-timing script
   TestDatabase.cs               Creates and drops a SQL Server database per test
 .github/workflows/azure-deploy.yml   Build, test, deploy to Azure App Service, then smoke test
 ```
@@ -117,13 +120,11 @@ which page or button triggers them.
 | US-03 / FT-02 Invitations | Team page, **Send invitation**; accepted on My teams ([DR-0014](roadmap/decisions/DR-0014-in-app-invitations.md)) |
 | Access levels (design §11) and multi-tenancy (design §9) | [SECURITY.md](docs/SECURITY.md) |
 
-### What's deliberately not in this sprint
+### What's not in Version 1.0
 
-The assignment defers these to later sprints, so they are stubbed or left out:
-
-- **Sending real email**: confirmation and reset emails are written to a log until Atlas has an email service
-  (Sprint 7).
-- **SignalR**: polling is used instead (see below).
+See [KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md). In short: real email needs SMTP settings on the live site
+([DR-0017](roadmap/decisions/DR-0017-smtp-email.md)); there's no way to remove someone from a team; lists aren't paged;
+and polling is used instead of SignalR (see below).
 
 ### Where the implementation differs from the design
 
@@ -145,6 +146,11 @@ The assignment defers these to later sprints, so they are stubbed or left out:
 
 ## Docs
 
+The full index, with who each document is for and how to keep them current, is [docs/README.md](docs/README.md).
+
+- [User guide](docs/USER-GUIDE.md), [Developer guide](docs/DEVELOPER-GUIDE.md), [Architecture](docs/ARCHITECTURE.md),
+  [Troubleshooting](docs/TROUBLESHOOTING.md), [Release notes](docs/RELEASE-NOTES.md), [Known issues](docs/KNOWN-ISSUES.md)
+- [Production readiness](docs/PRODUCTION-READINESS.md): the Sprint 7 review, with measurements
 - [Security](docs/SECURITY.md): sign-in, roles and permissions, data isolation, and the security test matrix
 - [Data model](docs/DATA-MODEL.md): the tables, keys, relationships and constraints
 - [Roadmap](roadmap/ROADMAP.md): what's planned, what state it's in, decisions and Koda's rulings

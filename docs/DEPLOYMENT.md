@@ -1,7 +1,12 @@
 # Deploying Atlas TaskFlow to Azure
 
-Atlas runs on **Azure App Service** (the hosting choice from the Sprint 3 architecture). Every push to `main` is built,
-tested, deployed and smoke-tested by GitHub Actions (`.github/workflows/azure-deploy.yml`).
+Atlas runs on **Azure App Service** (the hosting choice from the Sprint 3 architecture). Version 1.0 is published from
+Visual Studio (§5). GitHub Actions (`.github/workflows/azure-deploy.yml`) builds and tests every push and pull request,
+and can also deploy and smoke-test when the Azure settings in step 2 are added to the GitHub repo.
+
+**Prerequisites:** an Azure account (Azure for Students works), Visual Studio 2022 with the ASP.NET workload, and the
+code. **Azure resources:** one resource group and one Linux App Service (.NET 8). Nothing else: the database is a file
+on the App Service's own disk.
 
 ## One-time setup
 
@@ -65,23 +70,73 @@ later doesn't change existing passwords.
 
 ### 5. Deploy
 
-Push to `main`, or open **Actions > Build, test and deploy to Azure > Run workflow**. The run has two jobs:
+**From Visual Studio (how Version 1.0 is released):**
+
+1. Open `AtlasTaskFlow.sln`. In **Solution Explorer**, right-click the **AtlasTaskFlow** project (not the tests) and choose
+   **Publish...**
+2. The first time: **Azure** > **Azure App Service (Linux)** > sign in > pick **atlas-taskflow-koda** > **Finish**.
+3. Click **Publish**. It takes a few minutes; the site opens when it's done.
+4. Run the smoke test below. The footer must show the new version.
+
+**From GitHub Actions** (if the step 2 settings exist): push to `main`, or open **Actions > Build, test and deploy to
+Azure > Run workflow**. The run has two jobs:
 
 - **build**: restore, build, run all tests, publish
 - **deploy**: upload to App Service, then run the post-deployment smoke test against the live URL
 
 Until the variable from step 2 exists, the deploy job is skipped and only build and tests run.
 
+### 6. Optional: send real email (SMTP)
+
+Without this, confirmation and password-reset emails are only noted in the log, so new people on the live site can't
+confirm their email (KI-01). Any provider with SMTP works (for example a Gmail or Outlook account with an app password,
+or a free Brevo or SendGrid account) ([DR-0017](../roadmap/decisions/DR-0017-smtp-email.md)). Add these **App settings**:
+
+| Name | Value |
+| --- | --- |
+| `Email__Smtp__Host` | the provider's SMTP server, e.g. `smtp.gmail.com` |
+| `Email__Smtp__Port` | `587` (the default) |
+| `Email__Smtp__UserName` | the account name the provider gives you |
+| `Email__Smtp__Password` | the SMTP or app password (never put it in the code) |
+| `Email__From` | the sender address people will see |
+
+Apply; the app restarts. The log's start-up line then says `Email: SMTP`. Test it with **Create account** or **Forgot
+your password?**. If nothing arrives, the log says why (`Couldn't send email ...`).
+
+### 7. Turn on the log
+
+**Monitoring > App Service logs** > **Application logging (Filesystem)** > On, level **Information**, **Save**. Then
+**Monitoring > Log stream** shows each request as it happens. Optionally set **Monitoring > Health check** to `/health`.
+
+## Post-deployment smoke test
+
+Run after every deployment (a private browser window helps):
+
+| # | Check | Expected |
+| --- | --- | --- |
+| 1 | Open `/health` | `Healthy` (the first load after idling can take a minute) |
+| 2 | Open the site | the sign-in page; the footer shows the version you published |
+| 3 | Open `/Tasks` signed out | sent to the sign-in page |
+| 4 | Open `/dev/mailbox` | 404 (it only exists on a PC) |
+| 5 | Sign in as `sarah@brightside.example` with the live demo password | Sarah's dashboard |
+| 6 | Open Tasks, Projects, Team, the bell | each page opens |
+| 7 | Open `/Tasks/Details/999999` | "We couldn't find that page" |
+| 8 | Create a task assigned to Marcus, sign in as Marcus, submit a file, sign in as Sarah, approve | each step succeeds |
+| 9 | **Restart** the web app in the portal and reload | the task from step 8 is still there |
+| 10 | Log stream | one line per request, no errors |
+
+Common deployment problems are in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
 ## Configuration notes
 
-- The only runtime secret is the demo password (step 4); with Azure SQL, the connection string too. Both are App Service
-  settings, never in the repo.
+- The runtime secrets are the demo password (step 4), the SMTP password (step 6) and, with Azure SQL, the connection
+  string. All are App Service settings, never in the repo.
 - On start the app applies any new migrations, adds the sample teams if the database is empty, and gives the sample
   people accounts if they don't have one. If the database can't be reached, the app still starts and pages show a
   friendly "Atlas can't reach its database right now" message.
 - Everything except sign-in, sign-up, password reset, the error pages and `/health` needs a signed-in user.
-- Account emails (confirmation, password reset) are not sent yet; on the live site they are only noted in the log
-  ([DR-0013](../roadmap/decisions/DR-0013-email-to-log.md)).
+- Account emails (confirmation, password reset) are sent only when the step 6 settings exist; otherwise they are only
+  noted in the log ([DR-0013](../roadmap/decisions/DR-0013-email-to-log.md)).
 - App Service sets `ASPNETCORE_ENVIRONMENT=Production` by default, which turns on HSTS and the friendly error page.
 - `/health` returns `Healthy` only when the database answers too, and is used by the smoke test. You can also set it as the App Service health check path
   (**Monitoring > Health check**).
@@ -105,8 +160,7 @@ If Azure for Students ever allows it (see DR-0009), the same code runs on Azure 
 3. In the web app's **Environment variables**: on **Connection strings** add `DefaultConnection` (type `SQLAzure`) with
    that string, and on **App settings** add `Database__Provider` = `SqlServer`. Apply. The app creates the tables on start.
 
-## Evidence to collect for the assignment
+## Backups
 
-- A screenshot of the green workflow run in the **Actions** tab, with the smoke test step expanded
-- The live URL loading in a browser
-- One workflow working live (create, submit, approve), see the checklist in [TESTING.md](TESTING.md)
+The live data is one file, `/home/data/atlas-taskflow.db`. Download it now and then from the Kudu console (see
+[TROUBLESHOOTING.md](TROUBLESHOOTING.md)); the Free plan has no automatic backups (KI-03).

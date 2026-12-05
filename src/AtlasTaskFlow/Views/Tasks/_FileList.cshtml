@@ -10,7 +10,7 @@ else
         {
             <li>
                 <a asp-controller="Tasks" asp-action="Download" asp-route-id="@f.Attachment.AttachmentId">@f.Attachment.FileName</a>
-                <span class="small text-body-secondary">@(f.Uploader?.FullName ?? "Unknown") · @(f.Attachment.Content.Length < 1024 ? $"{f.Attachment.Content.Length} B" : $"{f.Attachment.Content.Length / 1024} KB")</span>
+                <span class="small text-body-secondary">@(f.Uploader?.FullName ?? "Unknown") · @(f.Attachment.SizeBytes < 1024 ? $"{f.Attachment.SizeBytes} B" : $"{f.Attachment.SizeBytes / 1024} KB")</span>
             </li>
         }
     </ul>

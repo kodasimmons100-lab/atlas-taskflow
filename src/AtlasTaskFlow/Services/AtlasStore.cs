@@ -27,6 +27,14 @@ public class AtlasStore
 
     public User? GetUser(int userId) => _db.Users.Find(userId);
 
+    /// <summary>
+    /// The people in one team, for showing names on that team's pages. Sprint 7: pages used to load every person in
+    /// the database here, which grew with every team that signed up.
+    /// </summary>
+    public IReadOnlyList<User> GetTeamUsers(int teamId) =>
+        _db.Users.Where(u => _db.TeamMembers.Any(m => m.TeamId == teamId && m.UserId == u.UserId))
+            .OrderBy(u => u.UserId).ToList();
+
     /// <summary>Finds a person by email, ignoring upper/lower case.</summary>
     public User? FindUserByEmail(string email)
     {
@@ -59,6 +67,16 @@ public class AtlasStore
             .Where(t => _db.Projects.Any(p => p.ProjectId == t.ProjectId && p.TeamId == teamId))
             .OrderBy(t => t.DueDate).ThenBy(t => t.TaskId).ToList();
 
+    /// <summary>
+    /// A person's unfinished tasks in one team, soonest due first. Filtered in the database, because the dashboard
+    /// polls it every 15 seconds (Sprint 7 performance fix).
+    /// </summary>
+    public IReadOnlyList<TaskItem> GetOpenTasksForUser(int teamId, int userId) =>
+        TasksWithAssignees()
+            .Where(t => t.Status != TaskItemStatus.Completed && t.Assignees.Any(a => a.UserId == userId))
+            .Where(t => _db.Projects.Any(p => p.ProjectId == t.ProjectId && p.TeamId == teamId))
+            .OrderBy(t => t.DueDate).ThenBy(t => t.TaskId).ToList();
+
     public TaskItem? GetTask(int taskId) => TasksWithAssignees().FirstOrDefault(t => t.TaskId == taskId);
 
     /// <summary>Returns the team that owns a task, so callers can enforce team isolation.</summary>
@@ -81,7 +99,8 @@ public class AtlasStore
                 FileName = a.FileName,
                 ContentType = a.ContentType,
                 FileType = a.FileType,
-                UploadedAt = a.UploadedAt
+                UploadedAt = a.UploadedAt,
+                SizeBytes = a.Content.Length
             })
             .ToList();
 

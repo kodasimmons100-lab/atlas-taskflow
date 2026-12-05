@@ -15,4 +15,11 @@ public class Attachment
     /// for SQL Server. Not loaded when listing a task's files; only when downloading one.
     /// </summary>
     public byte[] Content { get; set; } = Array.Empty<byte>();
+
+    /// <summary>
+    /// The file's size in bytes, worked out by the database when a task's files are listed (the content itself isn't
+    /// loaded then). Not a column. v1.0 fix: the list used to measure the empty Content and show every file as 0 B.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    public long SizeBytes { get; set; }
 }

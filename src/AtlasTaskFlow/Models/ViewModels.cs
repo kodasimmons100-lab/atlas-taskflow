@@ -20,9 +20,15 @@ public class CalendarMonth
     public string NextMonthKey => Month.AddMonths(1).ToString("yyyy-MM");
 }
 
+/// <summary>The dashboard's "My tasks" panel: the first few open tasks and how many there are in all.</summary>
+public record MyTasksPanel(IReadOnlyList<TaskCard> Cards, int Total)
+{
+    public const int Shown = 10;
+}
+
 public class DashboardViewModel
 {
-    public IReadOnlyList<TaskCard> MyTasks { get; init; } = Array.Empty<TaskCard>();
+    public MyTasksPanel MyTasks { get; init; } = new(Array.Empty<TaskCard>(), 0);
     public IReadOnlyList<TaskCard> ReviewQueue { get; init; } = Array.Empty<TaskCard>();
     public int PoolCount { get; init; }
     public int OverdueCount { get; init; }

@@ -8,7 +8,7 @@
   --atlas-text: #1d2433;
   --atlas-muted: #667085;
 
-  --status-notassigned: #667085;
+  --status-notassigned: #4b5565; /* v1.0: darker for WCAG AA contrast on its badge background */
   --status-notassigned-bg: #eef0f4;
   --status-assigned: #2f5bea;
   --status-assigned-bg: #e7edff;
@@ -147,13 +147,13 @@ a.stat:hover { border-color: var(--atlas-primary); }
   padding: .75rem; margin-bottom: .5rem; text-decoration: none; color: inherit;
 }
 .board-card:hover { border-color: var(--atlas-primary); }
-.board-empty { color: var(--atlas-muted); font-size: .85rem; text-align: center; padding: 1rem 0; }
+.board-empty { color: #4b5565; font-size: .85rem; text-align: center; padding: 1rem 0; }
 
 /* ---------- Calendar ---------- */
 .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .calendar-dow { font-size: .75rem; font-weight: 600; color: var(--atlas-muted); text-align: center; padding-bottom: 4px; }
 .calendar-day { min-height: 78px; border: 1px solid var(--atlas-border); border-radius: 8px; padding: 4px; overflow: hidden; }
-.calendar-day.out { background: var(--atlas-bg); color: #aab0bd; }
+.calendar-day.out { background: var(--atlas-bg); color: #5d6576; } /* v1.0: was #aab0bd, too faint to read (WCAG contrast) */
 .calendar-day.today { border-color: var(--atlas-primary); box-shadow: inset 0 0 0 1px var(--atlas-primary); }
 .calendar-date { font-size: .75rem; font-weight: 600; }
 .calendar-task {
@@ -194,3 +194,8 @@ a.stat:hover { border-color: var(--atlas-primary); }
 .auth-wrap { max-width: 440px; margin: 1.5rem auto; }
 .auth-wrap h1 { font-size: 1.5rem; font-weight: 700; }
 .demo-note { font-size: .85rem; }
+
+/* Version 1.0 accessibility fixes (axe-core scan, Sprint 8): grey outline buttons on the light page background were
+   below the WCAG AA contrast ratio. */
+.btn-outline-secondary { --bs-btn-color: #4b5565; --bs-btn-border-color: #8a93a3; --bs-btn-hover-bg: #4b5565; --bs-btn-hover-border-color: #4b5565; }
+.btn-outline-danger { --bs-btn-color: #b02a37; --bs-btn-border-color: #b02a37; }

@@ -1,5 +1,5 @@
-@model IReadOnlyList<TaskCard>
-@if (Model.Count == 0)
+@model MyTasksPanel
+@if (Model.Total == 0)
 {
     <div class="empty-state">
         <p class="mb-2">Nothing assigned to you right now.</p>
@@ -9,9 +9,16 @@
 else
 {
     <div class="task-list">
-        @foreach (var card in Model)
+        @foreach (var card in Model.Cards)
         {
             <partial name="_TaskRow" model="card" />
         }
     </div>
+    @if (Model.Total > Model.Cards.Count)
+    {
+        <p class="small text-body-secondary mt-2 mb-0">
+            Showing the @Model.Cards.Count due soonest of @Model.Total.
+            <a asp-controller="Tasks" asp-action="Index" asp-route-filter="mine">See all my tasks</a>
+        </p>
+    }
 }

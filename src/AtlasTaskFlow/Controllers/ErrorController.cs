@@ -10,8 +10,13 @@ namespace AtlasTaskFlow.Controllers;
 /// <summary>
 /// The page users see when a request fails. It deliberately has no database dependencies (unlike the other
 /// controllers), so it can still explain the problem when the database is unreachable.
+///
+/// Error pages are shown by re-running the request here with its original method, so a failed form post arrives as a
+/// POST. They skip the anti-forgery check: otherwise a form that failed that check would fail it again here and the
+/// person would get a blank page (found in Sprint 7, test R04).
 /// </summary>
 [AllowAnonymous]
+[IgnoreAntiforgeryToken]
 public class ErrorController : Controller
 {
     [Route("Error")]
