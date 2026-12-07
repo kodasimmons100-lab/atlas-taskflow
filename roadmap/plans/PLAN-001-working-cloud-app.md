@@ -25,7 +25,7 @@ Out (see later plans): database, sign-in, email.
 | First deploy and automated smoke test | Done (`d1ba462`), live at <https://atlas-taskflow-koda-d8gjabatgvatgtcj.northcentralus-01.azurewebsites.net> |
 | Manual live checks | Koda, with the submission |
 | Reflection | Koda wrote it |
-| Submission | Done: Koda submitted Assignment 4 on 2026-10-25 ([OV-005](../rulings/OV-005-assignment-5-answers.md)) |
+| Submission | Done: Koda submitted Assignment 4 on 2026-10-25 |
 
 ## Decisions
 

@@ -4,7 +4,7 @@ Date: 2026-11-09 · Status: accepted · Plan: PLAN-003
 
 **Context:** the instructor needs to sign in as a leader and a member to check the access rules. The sample people
 (Sarah, Marcus, Priya, Leo) existed from Sprint 5 without accounts. Koda chose one shared demo password, given in the
-submission and README but not on the live sign-in page ([OV-009](../rulings/OV-009-assignment-6-answers.md)).
+submission and README but not on the live sign-in page.
 
 **Decision:** at start-up, `DemoAccounts` gives each sample person a confirmed account if they don't have one, with the
 password from the `DemoAccounts:Password` setting. It is in `appsettings.Development.json` for the PC; on Azure it's an

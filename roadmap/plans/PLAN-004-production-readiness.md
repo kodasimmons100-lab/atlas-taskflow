@@ -1,6 +1,6 @@
 # PLAN-004 Production readiness
 
-Status: `REVIEW` · Sprint 7 · Source: Assignment 7 brief ([OV-010](../rulings/OV-010-complete-assignments-7-to-13.md))
+Status: `REVIEW` · Sprint 7 · Source: Assignment 7 brief
 
 ## Goal
 

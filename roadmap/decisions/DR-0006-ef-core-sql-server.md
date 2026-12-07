@@ -3,7 +3,7 @@
 Date: 2026-10-25 · Status: accepted · Plan: PLAN-002
 
 **Context:** Assignment 5 asks for Entity Framework Core and a relational database. Koda develops on Windows with Visual
-Studio and chose SQL Server ([OV-005](../rulings/OV-005-assignment-5-answers.md)). The Sprint 3 architecture named Azure
+Studio and chose SQL Server. The Sprint 3 architecture named Azure
 SQL for the live site.
 
 **Decision:** EF Core 8 with the SQL Server provider. Development uses SQL Server LocalDB, which comes with Visual

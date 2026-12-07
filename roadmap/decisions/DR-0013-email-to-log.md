@@ -3,8 +3,7 @@
 Date: 2026-11-09 · Status: accepted · Plan: PLAN-003
 
 **Context:** email confirmation (FR-1.1) and password reset (FR-1.2) send links by email. Sending real email needs an
-email service account (for example SendGrid) that Koda would have to set up. Koda chose to wait
-([OV-009](../rulings/OV-009-assignment-6-answers.md)).
+email service account (for example SendGrid) that Koda would have to set up. Koda chose to wait.
 
 **Decision:** the confirmation and reset flows are built in full, but the `IEmailSender` used is `LogEmailSender`. On a
 developer PC (Development) it logs the email with its link and keeps the latest ones for a developer mailbox page at

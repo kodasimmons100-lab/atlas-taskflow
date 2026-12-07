@@ -1,6 +1,6 @@
 # PLAN-003 Sign-in, invitations and authorization
 
-Status: `REVIEW` · Sprint 6 · Source: Assignment 6 brief ([OV-007](../rulings/OV-007-complete-assignment-6.md))
+Status: `REVIEW` · Sprint 6 · Source: Assignment 6 brief
 
 ## Goal
 
@@ -24,7 +24,7 @@ deletion, penetration testing (the brief says it isn't expected), Azure SQL (PLA
 
 | Step | State |
 | --- | --- |
-| Koda's answers: live database, email, invitations, demo accounts, submission ([OV-008](../rulings/OV-008-sqlite-on-live-site.md), [OV-009](../rulings/OV-009-assignment-6-answers.md)) | Done |
+| Koda's answers: live database, email, invitations, demo accounts, submission | Done |
 | Identity accounts, sign-in pages, lockout and secure cookie ([DR-0011](../decisions/DR-0011-identity-accounts.md)) | Done |
 | Team role policies, service checks and team isolation ([DR-0012](../decisions/DR-0012-team-role-authorization.md)) | Done |
 | Email confirmation and password reset through the log mailbox ([DR-0013](../decisions/DR-0013-email-to-log.md)) | Done |

@@ -4,7 +4,7 @@ Date: 2026-11-09 · Status: accepted · Plan: PLAN-003
 
 **Context:** Assignment 6 asks for sign-in to work in the deployed app, and sign-in needs a database for accounts.
 Azure for Students refused to create an Azure SQL server in every region in Sprint 5 (DR-0009). Koda chose SQLite for the
-live site ([OV-008](../rulings/OV-008-sqlite-on-live-site.md)).
+live site.
 
 **Decision:** the database engine is a setting, `Database:Provider`. `appsettings.json` (the live site) says `Sqlite`;
 `appsettings.Development.json` (Koda's PC) says `SqlServer` with LocalDB, as in Sprint 5. On App Service the SQLite file

@@ -1,6 +1,6 @@
 # PLAN-006 Course wrap-up: portfolio, testing record, documentation, demonstration, retrospective
 
-Status: `ACTIVE` · Sprints 4 to 8 · Source: Assignments 9 to 13 ([OV-010](../rulings/OV-010-complete-assignments-7-to-13.md))
+Status: `ACTIVE` · Sprints 4 to 8 · Source: Assignments 9 to 13
 
 ## Goal
 

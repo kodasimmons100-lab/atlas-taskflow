@@ -1,6 +1,6 @@
 # PLAN-005 Version 1.0 release
 
-Status: `ACTIVE` · Sprint 8 · Source: Assignment 8 brief ([OV-010](../rulings/OV-010-complete-assignments-7-to-13.md))
+Status: `ACTIVE` · Sprint 8 · Source: Assignment 8 brief
 
 ## Goal
 

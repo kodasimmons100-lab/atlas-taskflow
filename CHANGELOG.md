@@ -2,6 +2,12 @@
 
 Notable changes to Atlas TaskFlow and its roadmap, newest first.
 
+## 2026-12-07
+
+### Changed
+- `roadmap/` now holds only the roadmap, plans and decision records. `CLAUDE.md` says so, and
+  `scripts/roadmap-lint.py` fails if anything else is added there.
+
 ## 2026-12-04
 
 ### Added (Sprint 7: production readiness)
@@ -26,7 +32,7 @@ Notable changes to Atlas TaskFlow and its roadmap, newest first.
 - SQL commands are no longer written to the normal log (dev log §13).
 - Accessibility: the calendar is a labelled group with spoken dates, and grey text and outline buttons meet WCAG AA
   contrast (dev log §15).
-- PLAN-003 and PLAN-004 are `REVIEW`, PLAN-005 is `ACTIVE`, new PLAN-006 for Assignments 9 to 13 (OV-010).
+- PLAN-003 and PLAN-004 are `REVIEW`, PLAN-005 is `ACTIVE`, new PLAN-006 for Assignments 9 to 13.
 
 ### Fixed
 - The sign-in page appeared inside the dashboard panel after the sign-in expired (dev log §10).
@@ -44,13 +50,13 @@ Notable changes to Atlas TaskFlow and its roadmap, newest first.
 - Team creation and email-address invitations accepted on a new "My teams" page (DR-0014).
 - Account emails go to a log, and on a developer PC to a developer mailbox page (DR-0013).
 - Sample people get accounts with a demo password from configuration (DR-0015).
-- SQLite support with its own migrations; the live site uses it so sign-in works there (DR-0010, OV-008).
+- SQLite support with its own migrations; the live site uses it so sign-in works there (DR-0010).
 - Browser security headers (`nosniff`, no framing, referrer policy).
 - 42 new tests (96 in total), and [SECURITY.md](docs/SECURITY.md) with the security test matrix. The smoke test now
   checks that team pages need sign-in and that the developer mailbox doesn't exist live.
 
 ### Changed
-- PLAN-002 is `DONE`: Koda submitted and accepted Assignment 5 (OV-009). PLAN-003 is `ACTIVE` (OV-007).
+- PLAN-002 is `DONE`: Koda submitted and accepted Assignment 5. PLAN-003 is `ACTIVE`.
 - DR-0004 ("Viewing as" switcher) is superseded by DR-0011 and the switcher is removed; DR-0009 is superseded by DR-0010.
 
 ### Fixed
@@ -61,7 +67,7 @@ Notable changes to Atlas TaskFlow and its roadmap, newest first.
 
 ### Changed
 - Azure for Students refused to create an Azure SQL server in any region, so Sprint 5 finishes on LocalDB and the live
-  database moves to PLAN-004 (OV-006, DR-0009). The live site stays on the Sprint 4 build for now.
+  database moves to PLAN-004 (DR-0009). The live site stays on the Sprint 4 build for now.
 - Koda's restart test on LocalDB passed and the Assignment 5 submission is complete; PLAN-002 is `REVIEW`.
 
 ## 2026-10-25
@@ -78,14 +84,14 @@ Notable changes to Atlas TaskFlow and its roadmap, newest first.
 
 ### Changed
 - PLAN-001 is `DONE`: Assignment 4 was submitted. PLAN-002 is `ACTIVE` and now uses SQL Server with files kept in the
-  database instead of Blob Storage (OV-004, OV-005).
+  database instead of Blob Storage.
 
 ### Added
 - First Azure deployment, live at https://atlas-taskflow-koda-d8gjabatgvatgtcj.northcentralus-01.azurewebsites.net; smoke test passed.
 - Azure App Service `atlas-taskflow-koda` (North Central US) and the GitHub deploy settings; PLAN-001 is `ACTIVE` again.
 - Deployment guide notes on Azure for Students region and resource group limits.
 - Roadmap system based on Yardgoat Caboose: `roadmap/ROADMAP.md`, plans PLAN-001 to PLAN-005, decision records
-  DR-0001 to DR-0005, owner rulings OV-001 to OV-003, `CLAUDE.md` working rules, and `scripts/roadmap-lint.py`, which
+  DR-0001 to DR-0005, `CLAUDE.md` working rules, and `scripts/roadmap-lint.py`, which
   now runs in CI.
 - Sprint 4 working application (PLAN-001), built in these commits:
   - `00e7324` Scaffold ASP.NET Core MVC app and xUnit test project
