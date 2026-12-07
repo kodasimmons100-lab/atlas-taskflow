@@ -76,9 +76,10 @@ def check(root: Path) -> list[str]:
         if "://" not in target and not (root / target).exists():
             errors.append(f"link: ROADMAP.md links {target}, which does not exist")
 
-    # Owner rulings are not kept (CLAUDE.md roadmap rule 6).
-    if (root / "rulings").exists():
-        errors.append("rulings: roadmap/rulings/ should not exist; owner rulings are not kept")
+    # roadmap/ holds only the roadmap, plans and decision records (CLAUDE.md roadmap rule 6).
+    allowed = {"ROADMAP.md", "plans", "decisions"}
+    for extra in sorted(p.name for p in root.iterdir() if p.name not in allowed):
+        errors.append(f"layout: roadmap/{extra} is not allowed; roadmap/ holds only {', '.join(sorted(allowed))}")
 
     return errors
 
@@ -100,7 +101,7 @@ def self_test(root: Path) -> int:
         "index": lambda r: (r / "decisions" / "DR-9999-unlisted.md").write_text("# DR-9999\n"),
         "link": lambda r: (r / "ROADMAP.md").write_text((r / "ROADMAP.md").read_text() + "\n[gone](nowhere.md)\n"),
         "missing": lambda r: (r / "decisions" / "INDEX.md").unlink(),
-        "rulings": lambda r: (r / "rulings").mkdir(),
+        "layout": lambda r: (r / "notes").mkdir(),
     }
 
     baseline = check(root)

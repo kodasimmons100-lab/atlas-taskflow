@@ -4,9 +4,9 @@ Notable changes to Atlas TaskFlow and its roadmap, newest first.
 
 ## 2026-12-07
 
-### Removed
-- Owner rulings: `roadmap/rulings/` (its index and OV-001 to OV-010) and every link to them. `CLAUDE.md` now says not
-  to keep rulings, and `scripts/roadmap-lint.py` fails if `roadmap/rulings/` comes back.
+### Changed
+- `roadmap/` now holds only the roadmap, plans and decision records. `CLAUDE.md` says so, and
+  `scripts/roadmap-lint.py` fails if anything else is added there.
 
 ## 2026-12-04
 

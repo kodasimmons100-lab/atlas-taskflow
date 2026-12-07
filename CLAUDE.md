@@ -14,8 +14,8 @@ The roadmap follows the Yardgoat Caboose convention (https://yardgoat.ai/caboose
 3. **Maintenance.** When a plan changes state, update its plan file and the §4 register in the same commit.
 4. Use only the nine status words in ROADMAP.md §0.
 5. Record a significant technical choice as a new `DR-nnnn` in `roadmap/decisions/` and list it in its INDEX.
-6. Don't keep owner rulings. Don't create `roadmap/rulings/` or `OV-nnn` files, even though the Caboose convention has
-   them. Where a plan or decision needs Koda's choice, say it in that file.
+6. Keep `roadmap/` to `ROADMAP.md`, `plans/` and `decisions/`. Write a choice Koda makes into the plan or decision
+   record it affects; don't add any other kind of record.
 7. Add notable changes to `CHANGELOG.md`.
 8. Don't start work on a plan until Koda says to.
 
