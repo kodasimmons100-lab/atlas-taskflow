@@ -1,9 +1,9 @@
 # Atlas TaskFlow Roadmap
 
-The single source of truth for **what is planned and what state it is in**. Everything else (design, decisions, owner
-rulings, evidence) lives in its own file; this roadmap points to those files and does not repeat them.
+The single source of truth for **what is planned and what state it is in**. Everything else (design, decisions,
+evidence) lives in its own file; this roadmap points to those files and does not repeat them.
 
-Owner: Koda Simmons · Last updated: 2026-12-04
+Owner: Koda Simmons · Last updated: 2026-12-07
 
 ## §0 How to use this file
 
@@ -37,7 +37,7 @@ Owner: Koda Simmons · Last updated: 2026-12-04
 
 ## §2 Where we are
 
-Sprints 7 and 8, worked together ([OV-010](rulings/OV-010-complete-assignments-7-to-13.md)). The production-readiness
+Sprints 7 and 8, worked together. The production-readiness
 work is finished and waiting for Koda's review ([PLAN-004](plans/PLAN-004-production-readiness.md)). Version 1.0.0 is
 built and tested, with a GO WITH KNOWN ISSUES recommendation; it waits for Koda to publish it to Azure and make the
 release decision ([PLAN-005](plans/PLAN-005-version-1-release.md)). The course wrap-up deliverables are drafted and
@@ -59,10 +59,9 @@ is planned until Koda asks for it.
 | [PLAN-005](plans/PLAN-005-version-1-release.md) | Version 1.0 release | 8 | `ACTIVE` |
 | [PLAN-006](plans/PLAN-006-course-wrap-up.md) | Course wrap-up: portfolio, testing record, docs, demo, retrospective | 4–8 | `ACTIVE` |
 
-## §5 Decisions and rulings
+## §5 Decisions
 
 - Decision records (why we chose what we chose): [decisions/INDEX.md](decisions/INDEX.md)
-- Owner rulings (Koda's instructions, word for word): [rulings/INDEX.md](rulings/INDEX.md)
 
 ## §6 History of this file
 

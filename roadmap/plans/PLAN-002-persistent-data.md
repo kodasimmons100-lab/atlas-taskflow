@@ -1,6 +1,6 @@
 # PLAN-002 Persistent data with EF Core and SQL Server
 
-Status: `DONE` · Sprint 5 · Source: Assignment 5 brief ([OV-004](../rulings/OV-004-complete-assignment-5.md))
+Status: `DONE` · Sprint 5 · Source: Assignment 5 brief
 
 ## Goal
 
@@ -15,19 +15,19 @@ validation and database constraints, friendly handling of database errors, a per
 evidence and the Word submission.
 
 Out: the live Azure SQL database (blocked by the Azure for Students region policy; moved to PLAN-004,
-[DR-0009](../decisions/DR-0009-live-database-deferred.md)), Azure Blob Storage (files stay in the database, [OV-005](../rulings/OV-005-assignment-5-answers.md)), sign-in and
+[DR-0009](../decisions/DR-0009-live-database-deferred.md)), Azure Blob Storage (files stay in the database), sign-in and
 authorization (PLAN-003), production database operations such as backups and scaling (PLAN-004).
 
 ## Steps
 
 | Step | State |
 | --- | --- |
-| Koda's answers on database, tools, files, sample data and submission | Done ([OV-005](../rulings/OV-005-assignment-5-answers.md)) |
+| Koda's answers on database, tools, files, sample data and submission | Done |
 | EF Core data layer, migrations, validation and error handling | Done |
 | Tests against a real SQL Server, including a restart test | Done: 54 passing; local browser restart check ([TESTING.md](../../docs/TESTING.md) §5) |
-| Azure SQL Database created and connected to the App Service | Dropped from this plan: Azure refused every region; moved to PLAN-004 ([OV-006](../rulings/OV-006-finish-with-localdb.md)) |
+| Azure SQL Database created and connected to the App Service | Dropped from this plan: Azure refused every region; moved to PLAN-004 |
 | Run on Koda's PC with LocalDB, restart check and screenshots | Done: stopped 10:17 PM, restarted 10:18 PM, task kept |
-| Submission document in the Assignment 4 style; reflection in Koda's words | Done: submitted and accepted by Koda on 2026-11-09 ([OV-009](../rulings/OV-009-assignment-6-answers.md)) |
+| Submission document in the Assignment 4 style; reflection in Koda's words | Done: submitted and accepted by Koda on 2026-11-09 |
 
 ## Decisions
 

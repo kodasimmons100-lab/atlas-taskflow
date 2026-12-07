@@ -153,7 +153,7 @@ The full index, with who each document is for and how to keep them current, is [
 - [Production readiness](docs/PRODUCTION-READINESS.md): the Sprint 7 review, with measurements
 - [Security](docs/SECURITY.md): sign-in, roles and permissions, data isolation, and the security test matrix
 - [Data model](docs/DATA-MODEL.md): the tables, keys, relationships and constraints
-- [Roadmap](roadmap/ROADMAP.md): what's planned, what state it's in, decisions and Koda's rulings
+- [Roadmap](roadmap/ROADMAP.md): what's planned, what state it's in and decisions
 - [Deployment](docs/DEPLOYMENT.md): Azure App Service setup, the live database and the demo password setting
 - [Testing evidence](docs/TESTING.md): what was tested before and after deployment, with results
 - [Development log](docs/DEV-LOG.md): problems hit during the build and how they were solved

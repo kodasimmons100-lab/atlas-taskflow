@@ -58,8 +58,8 @@ def check(root: Path) -> list[str]:
         if plan_id not in registered:
             errors.append(f"birth: {plan_file.name} exists but is not in the §4 register")
 
-    # Decision and ruling indexes list every record and nothing else.
-    for folder, prefix in (("decisions", "DR-"), ("rulings", "OV-")):
+    # The decision index lists every record and nothing else.
+    for folder, prefix in (("decisions", "DR-"),):
         index = root / folder / "INDEX.md"
         if not index.exists():
             errors.append(f"missing: {folder}/INDEX.md")
@@ -75,6 +75,10 @@ def check(root: Path) -> list[str]:
     for target in LINK.findall(roadmap):
         if "://" not in target and not (root / target).exists():
             errors.append(f"link: ROADMAP.md links {target}, which does not exist")
+
+    # Owner rulings are not kept (CLAUDE.md roadmap rule 6).
+    if (root / "rulings").exists():
+        errors.append("rulings: roadmap/rulings/ should not exist; owner rulings are not kept")
 
     return errors
 
@@ -95,7 +99,8 @@ def self_test(root: Path) -> int:
         "register": lambda r: first_plan(r).unlink(),
         "index": lambda r: (r / "decisions" / "DR-9999-unlisted.md").write_text("# DR-9999\n"),
         "link": lambda r: (r / "ROADMAP.md").write_text((r / "ROADMAP.md").read_text() + "\n[gone](nowhere.md)\n"),
-        "missing": lambda r: (r / "rulings" / "INDEX.md").unlink(),
+        "missing": lambda r: (r / "decisions" / "INDEX.md").unlink(),
+        "rulings": lambda r: (r / "rulings").mkdir(),
     }
 
     baseline = check(root)
